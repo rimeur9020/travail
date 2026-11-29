@@ -48,6 +48,9 @@
         { id: "japonais", nom: "Japonais" },
       ] },
     };
+    // Adresse qui reçoit les demandes de révision de Snu (onglet « Demander une révision »).
+    const MAIL_DEMANDES = "aqualicreepypasta@gmail.com";
+
     // Nom affiché d'une matière (si elle n'est pas dans la liste, on affiche le texte tel quel).
     function nomMatiere(cat, m) {
       return (CATS[cat]?.matieres || []).find(x => x.id === m)?.nom || m;
@@ -102,6 +105,75 @@
       return `<div class="list">${items.map(r => carte(r, archive)).join("")}</div>`;
     }
 
+    // ---------- Formulaire « Demander une révision » (Snu) ----------
+    function formulaireDemande() {
+      const opts = CATS.snu.matieres.map(m => `<option value="${m.id}">${esc(m.nom)}</option>`).join("");
+      return `<h2 class="section">✉️ Demander une révision</h2>
+        <p class="intro">Remplis le formulaire : le message est écrit tout seul. Ensuite, envoie-le par mail <b>en ajoutant tes photos ou PDF</b> 📎.</p>
+        <form id="demande" class="demande-form">
+          <label>Matière <select name="matiere">${opts}</select></label>
+          <label>Date du test <input type="date" name="date" min="${aujourdhui()}" required></label>
+          <label>Type
+            <select name="type"><option value="cours">Cours (test de contenu)</option><option value="voc">Vocabulaire</option><option value="autre">Autre</option></select></label>
+          <label>Thème / chapitre <input type="text" name="theme" placeholder="ex. : la Révolution française, unité 3…"></label>
+          <fieldset><legend>Ce que je veux</legend>
+            <label class="check"><input type="checkbox" name="fiche" checked> Fiche de révision</label>
+            <label class="check"><input type="checkbox" name="exos" checked> Exercices</label>
+            <label class="check"><input type="checkbox" name="pdf" checked> Fiche en PDF</label>
+          </fieldset>
+          <label>Autre chose à dire ? <textarea name="message" rows="3" placeholder="ex. : insiste sur les dates, fais un quiz, je n'ai pas compris la partie 2…"></textarea></label>
+          <label>Nombre de fichiers que je vais joindre <input type="number" name="nb" min="0" value="1"></label>
+        </form>
+        <h3>Ton message (tu peux le modifier)</h3>
+        <textarea id="prompt" class="prompt" rows="10"></textarea>
+        <div class="files">
+          <a id="envoyer" href="#">📧 Envoyer par mail</a>
+          <a id="copier" href="#">📋 Copier le message</a>
+        </div>
+        <p class="intro" id="info-copie"></p>
+        <div class="rappel">📎 <b>N'oublie pas :</b> dans le mail, ajoute tes photos ou PDF avec le trombone avant d'envoyer !</div>`;
+    }
+    function brancherDemande() {
+      const f = document.getElementById("demande");
+      const zone = document.getElementById("prompt");
+      let modifie = false;
+      zone.addEventListener("input", () => { modifie = true; });
+      const ecrire = () => {
+        const d = Object.fromEntries(new FormData(f));
+        const mat = nomMatiere("snu", d.matiere);
+        const date = d.date ? formatDate(d.date) + " (" + d.date + ")" : "[date à remplir]";
+        const lignes = [];
+        lignes.push(`Dans la catégorie Snu → ${mat}, j'ai un test ${d.type === "voc" ? "de vocabulaire " : ""}le ${date}.`);
+        if (d.theme) lignes.push(`Thème : ${d.theme}.`);
+        if (d.type === "voc") lignes.push("C'est du vocabulaire : fais les exercices de vocabulaire.");
+        else {
+          const veut = [d.fiche && "une fiche de révision", d.exos && "des exercices d'entraînement", d.pdf && "la fiche en PDF"].filter(Boolean);
+          if (veut.length) lignes.push(`Je veux : ${veut.join(", ")}.`);
+        }
+        if (d.message) lignes.push(d.message.trim());
+        const nb = Number(d.nb) || 0;
+        lignes.push(nb ? `${nb} fichier${nb > 1 ? "s" : ""} (photos / PDF du cours) ${nb > 1 ? "sont joints" : "est joint"} au mail.` : "Je n'ai pas de fichier à joindre.");
+        if (!modifie) zone.value = lignes.join("\n");
+        f.querySelector("fieldset").style.display = d.type === "voc" ? "none" : "";
+      };
+      f.addEventListener("input", () => { modifie = false; ecrire(); });
+      f.addEventListener("change", () => { modifie = false; ecrire(); });
+      ecrire();
+      document.getElementById("envoyer").onclick = e => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(f));
+        if (!d.date && !confirm("Tu n'as pas mis la date du test. Envoyer quand même ?")) return;
+        const sujet = `Révision Snu · ${nomMatiere("snu", d.matiere)}${d.date ? " · test le " + d.date : ""}`;
+        location.href = `mailto:${MAIL_DEMANDES}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(zone.value)}`;
+      };
+      document.getElementById("copier").onclick = async e => {
+        e.preventDefault();
+        const info = document.getElementById("info-copie");
+        try { await navigator.clipboard.writeText(zone.value); info.textContent = "✔ Message copié ! Tu peux le coller où tu veux (WhatsApp, mail…)."; }
+        catch (err) { zone.select(); info.textContent = "Sélectionne le texte et copie-le (Ctrl+C / appui long)."; }
+      };
+    }
+
     function render() {
       const [route, sous] = location.hash.replace("#", "").split("/").map(decodeURIComponent);
       const app = document.getElementById("app");
@@ -116,7 +188,14 @@
         // Partie "Archivé" : les anciens thèmes (test passé) de la matière choisie.
         const archives = deLaCat.filter(r => estPassee(r) && (!sous || r.matiere === sous)).sort((a, b) => b.dateTest.localeCompare(a.dateTest));
         const puce = (id, nom, n) => `<a class="${(sous || "") === id ? "active" : ""}" href="#${route}${id ? "/" + encodeURIComponent(id) : ""}">${esc(nom)}${n ? ` <span class="n">${n}</span>` : ""}</a>`;
-        const puces = mats.length ? `<nav class="subtabs">${puce("", "Toutes", items.length)}${mats.map(m => puce(m.id, m.nom, items.filter(r => r.matiere === m.id).length)).join("")}</nav>` : "";
+        const demande = route === "snu" ? `<a class="${sous === "demande" ? "active" : ""} demande" href="#snu/demande">✉️ Demander une révision</a>` : "";
+        const puces = mats.length ? `<nav class="subtabs">${puce("", "Toutes", items.length)}${mats.map(m => puce(m.id, m.nom, items.filter(r => r.matiere === m.id).length)).join("")}${demande}</nav>` : "";
+        if (route === "snu" && sous === "demande") {
+          app.innerHTML = `<div class="cat-snu">${puces}${formulaireDemande()}</div>`;
+          brancherDemande();
+          document.title = "Demander une révision · Révisions";
+          return;
+        }
         const titre = sous ? `${CATS[route].nom} · ${esc(nomMatiere(route, sous))}` : CATS[route].texte;
         app.innerHTML = `<div class="cat-${route}">${puces}<h2 class="section">${titre}</h2>` +
           liste(filtres, false, sous ? "Rien à réviser dans cette matière 🎉" : "Rien à réviser pour l'instant 🎉") +

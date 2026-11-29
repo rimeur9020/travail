@@ -163,3 +163,16 @@ details.archives .item { opacity: .85; }
   .formule, .piege, details, table, tr { break-inside: avoid; }
   #photos, .photos { display: none !important; }
 }
+
+/* Formulaire « Demander une révision » */
+nav.subtabs a.demande { border-style: dashed; border-color: var(--c); color: var(--c); font-weight: 600; }
+nav.subtabs a.demande.active { color: #fff; }
+.demande-form { display: grid; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.demande-form label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+.demande-form label.check { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.demande-form fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.demande-form legend { font-weight: 600; font-size: .95rem; padding: 0 4px; }
+.demande-form input[type=text], .demande-form input[type=date], .demande-form input[type=number], .demande-form select, .demande-form textarea, textarea.prompt {
+  font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); width: 100%; }
+textarea.prompt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; }
+.rappel { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--soft); color: var(--text); }

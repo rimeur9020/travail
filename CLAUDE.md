@@ -11,6 +11,10 @@ script de `index.html`. Le champ `matiere` d'une révision = l'`id` de la matiè
 - Snu : allemand, francais, sciences, maths, histoire, informatique, musique, geographie,
   japonais
 
+Snu a aussi un onglet **✉️ Demander une révision** (`#snu/demande`) : formulaire qui écrit
+le prompt et l'envoie par mail (mailto) à `MAIL_DEMANDES` (défini dans `index.html`) ; elle
+joint les fichiers elle-même dans son mail.
+
 Dans chaque matière (et dans « Toutes »), une partie **📦 Archivé** contient les anciens
 thèmes : les révisions dont la date de test est passée.
 
