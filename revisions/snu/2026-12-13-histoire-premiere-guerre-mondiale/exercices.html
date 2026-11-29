@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercices Première Guerre mondiale · Révisions</title>
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="cat-snu">
+  <div class="wrap">
+    <a class="back" href="index.html">← Retour à la fiche</a>
+    <div class="fiche">
+      <h1>✏️ Exercices : la Première Guerre mondiale</h1>
+      <p class="meta">Réponds, puis clique sur <b>Vérifier</b>. Pour les réponses à écrire, les majuscules et les accents ne comptent pas.
+        Pour les chronologies, utilise ↑ ↓ pour remettre dans l'ordre. Tout vient de tes fiches de cours.</p>
+      <div id="quiz"></div>
+    </div>
+  </div>
+  <script>
+    window.QUIZ = { niveaux: [
+      { titre: "Niveau 1 · Les dates", questions: [
+        { type: "texte", q: "Quelle est la date de l'assassinat de Sarajevo ?", ok: ["28.*(juin|0?6).*1914"], rep: "28 juin 1914", c: "C'était aussi le jour de la fête nationale serbe." },
+        { type: "texte", q: "Quel jour a lieu la mobilisation générale en France ?", ok: ["(^|\\D)2 aout", "(^|\\D)0?2[./]0?8"], rep: "2 août 1914" },
+        { type: "qcm", q: "Quand a lieu la première bataille de la Marne ?", choix: ["Du 28 juin au 4 août 1914", "Du 6 au 11 septembre 1914", "Le 20 septembre 1914"], r: 1, c: "Du 6 au 11 septembre 1914, avec plus de 60 000 morts." },
+        { type: "texte", q: "En quelle année apparaît l'Italie ?", ok: ["^1861$"], rep: "1861" },
+        { type: "texte", q: "En quelle année apparaît l'Allemagne ?", ok: ["^1871$"], rep: "1871" },
+        { type: "qcm", q: "Quand René Viviani lance-t-il l'appel « Aux femmes françaises » ?", choix: ["Le 6 août 1914", "Le 28 juillet 1914", "En 1887"], r: 0 },
+        { type: "ordre", q: "Remets l'engrenage de l'été 1914 dans l'ordre chronologique :", items: [
+          "28 juin : assassinat de Sarajevo",
+          "28 juillet : l'Autriche déclare la guerre à la Serbie",
+          "30 juillet : la Russie mobilise",
+          "1er août : l'Allemagne déclare la guerre à la Russie",
+          "2 août : la France mobilise",
+          "3 août : l'Allemagne déclare la guerre à la France et à la Belgique",
+          "4 août : la Grande-Bretagne déclare la guerre à l'Allemagne" ], c: "Chaque déclaration de guerre en entraîne une autre à cause des alliances : c'est l'engrenage." },
+      ]},
+      { titre: "Niveau 2 · Les causes et Sarajevo", questions: [
+        { type: "tri", q: "Range chaque phrase dans la bonne cause de la guerre :", cats: ["Colonialisme", "Nationalisme", "Balkans", "Alliances"], items: [
+          ["Les grandes puissances veulent les mêmes terres", 0],
+          ["L'Allemagne et l'Italie ont moins de colonies que le Royaume-Uni et la France", 0],
+          ["La France veut récupérer l'Alsace-Lorraine", 1],
+          ["L'Italie veut récupérer l'Istrie", 1],
+          ["L'Allemagne veut montrer sa force", 1],
+          ["Zone instable", 2],
+          ["La Serbie veut des terres autrichiennes", 2],
+          ["La course à l'armement", 3] ] },
+        { type: "texte", q: "Quel est le surnom de la région des Balkans ?", ok: ["poudri"], rep: "La poudrière de l'Europe", c: "Parce qu'il suffisait d'une étincelle pour la faire exploser." },
+        { type: "qcm", q: "Que souhaitent les nationalistes serbes ?", choix: ["Rejoindre l'Autriche-Hongrie", "Former la « Grande Serbie » en réunissant tous les Slaves du Sud", "Rester neutres"], r: 1 },
+        { type: "qcm", q: "Pourquoi la visite à Sarajevo est-elle vue comme une provocation ?", choix: ["Elle a lieu le jour de la fête nationale serbe (28 juin)", "Elle a lieu pendant la bataille de la Marne", "Elle a lieu en Belgique"], r: 0 },
+        { type: "texte", q: "Comment s'appelle l'organisation terroriste qui prépare l'attentat ?", ok: ["main noire"], rep: "La Main noire" },
+        { type: "texte", q: "Quel est le nom du leader des conspirateurs ?", ok: ["princip"], rep: "Gavrilo Princip" },
+        { type: "qcm", q: "Pourquoi l'Autriche-Hongrie veut-elle enquêter en Serbie ?", choix: ["Pour aider la Serbie", "Elle veut déclarer la guerre à la Serbie pour empêcher la « Grande Serbie »", "Pour récupérer l'Alsace-Lorraine"], r: 1 },
+        { type: "texte", q: "Dans le tableau « La tache noire » (1887), quelle région est coloriée en noir sur la carte ?", ok: ["alsace"], rep: "L'Alsace-Lorraine", c: "C'est le revanchisme français : la France veut récupérer l'Alsace-Lorraine." },
+        { type: "qcm", q: "Dans « La tache noire », comment est habillé l'élève ?", choix: ["En uniforme militaire, avec une médaille militaire", "En tenue d'ouvrier", "En costume de fête"], r: 0, c: "Et c'est un cours d'histoire nationaliste." },
+      ]},
+      { titre: "Niveau 3 · Alliances et pays neutres", questions: [
+        { type: "tri", q: "Range chaque pays dans son alliance :", cats: ["Triple-Entente", "Triple-Alliance"], items: [
+          ["France", 0], ["Royaume-Uni", 0], ["Russie", 0], ["Serbie", 0],
+          ["Allemagne", 1], ["Autriche-Hongrie", 1], ["Italie", 1], ["Empire ottoman", 1] ] },
+        { type: "qcm", q: "Pourquoi l'Italie va-t-elle changer de camp ?", choix: ["Parce que l'Allemagne l'attaque", "Parce que la Triple-Entente lui promet des terres, notamment l'Istrie", "Parce qu'elle devient neutre"], r: 1 },
+        { type: "qcm", q: "Contre qui le Japon entre-t-il en guerre ?", choix: ["Contre la Triple-Entente", "Contre la Triple-Alliance", "Il reste neutre"], r: 1 },
+        { type: "qcm", q: "Pourquoi la Grande-Bretagne entre-t-elle en guerre contre l'Allemagne ?", choix: ["Parce que l'Allemagne attaque la Belgique, un pays neutre", "Parce que l'Allemagne attaque le Japon", "À cause des taxis de la Marne"], r: 0 },
+        { type: "tri", q: "Ces pays sont-ils restés neutres pendant toute la guerre ?", cats: ["Neutre", "En guerre"], items: [
+          ["Suisse", 0], ["Pays-Bas", 0], ["Suède", 0], ["Espagne", 0], ["Danemark", 0], ["Norvège", 0],
+          ["France", 1], ["Allemagne", 1], ["Russie", 1] ] },
+        { type: "texte", q: "Comment s'appelle le général suisse pendant la guerre ?", ok: ["wille"], rep: "Ulrich Wille" },
+        { type: "texte", q: "Comment s'appelle le député socialiste français qui lutte contre le déclenchement de la guerre ?", ok: ["jaures"], rep: "Jean Jaurès" },
+        { type: "qcm", q: "Laquelle de ces actions fait la Croix-Rouge pendant la guerre ?", choix: ["Elle fabrique des obus", "Elle aide les prisonniers de guerre", "Elle déclare la guerre à l'Allemagne"], r: 1, c: "Elle rapatrie aussi les blessés et aide les familles russes à lutter contre la famine." },
+        { type: "qcm", q: "Quelle est la principale conséquence des difficultés de l'Empire ottoman ?", choix: ["Il perd des terres dans les Balkans", "Il gagne l'Alsace-Lorraine", "Il devient neutre"], r: 0 },
+      ]},
+      { titre: "Niveau 4 · Le début de la guerre et la guerre totale", questions: [
+        { type: "texte", q: "Comment s'appelle le plan allemand qui consiste à passer par la Belgique pour attaquer la France ?", ok: ["schlief", "schlif", "chlief"], rep: "Le plan Schlieffen" },
+        { type: "qcm", q: "À quoi aboutit la bataille de la Marne ?", choix: ["À la fin de la guerre", "À la guerre de tranchées", "À la naissance de l'Italie"], r: 1 },
+        { type: "texte", q: "Comment s'appelle l'espace entre les tranchées ?", ok: ["no ?man"], rep: "Le no man's land" },
+        { type: "qcm", q: "Quelles voitures sont utilisées par la France pour la bataille de la Marne ?", choix: ["Les taxis de la Marne", "Les chars Renault", "Les camions anglais"], r: 0 },
+        { type: "qcm", q: "Qui doit aussi se présenter lors de la mobilisation générale du 2 août ?", choix: ["Les troupes coloniales (« soldats étrangers »)", "Les Suisses", "Les Allemands"], r: 0 },
+        { type: "texte", q: "Qui a signé l'appel « Aux femmes françaises » ?", ok: ["viviani"], rep: "René Viviani", c: "Président du Conseil des ministres : il représente le gouvernement de la France." },
+        { type: "qcm", q: "Que demande-t-on aux femmes françaises ?", choix: ["De partir au front", "De terminer les récoltes, travailler les champs et faire le travail des hommes", "De quitter la France"], r: 1 },
+        { type: "qcm", q: "Que font les munitionnettes sur la photo ?", choix: ["Elles transportent des obus / des munitions", "Elles soignent les blessés", "Elles conduisent des taxis"], r: 0 },
+        { type: "qcm", q: "Sur l'affiche « Versez votre or », que représente le soldat écrasé ?", choix: ["L'armée française", "L'armée allemande (casque à pointe)", "L'armée américaine"], r: 1 },
+        { type: "qcm", q: "Et que représente la pièce d'or ?", choix: ["La France et son économie", "L'Allemagne", "La Croix-Rouge"], r: 0, c: "On demande au peuple français de faire des dons d'or au pays, à l'armée." },
+        { type: "qcm", q: "Usines Renault : combien d'obus sont produits en 1918 ?", choix: ["0", "5 000", "2 000 000"], r: 2, c: "En 1914, Renault ne produisait aucun obus." },
+        { type: "qcm", q: "Usines Renault : quelle est la part de femmes dans les effectifs en 1918 ?", choix: ["3,8 %", "31,6 %", "100 %"], r: 1, c: "Elle passe de 3,8 % en 1914 à 31,6 % en 1918." },
+        { type: "qcm", q: "Quel est le bilan de la guerre pour Renault ?", choix: ["Les bénéfices baissent", "Énorme hausse des bénéfices, superficie des usines ×3, employés presque ×4", "Rien ne change"], r: 1 },
+      ]},
+      { titre: "Niveau 5 · La propagande", questions: [
+        { type: "qcm", q: "De quel pays vient l'affiche « Destroy this mad brute » ?", choix: ["France", "États-Unis", "Allemagne"], r: 1, c: "Indices : « America » écrit sous le singe, textes en anglais qui parlent des États-Unis." },
+        { type: "texte", q: "Qui représente le singe dans « Destroy this mad brute » ?", ok: ["guillaume"], rep: "L'empereur Guillaume II", c: "Indices : le casque à pointe, la moustache, le gourdin marqué « Kultur »." },
+        { type: "qcm", q: "Quel est l'objectif de « Destroy this mad brute » ?", choix: ["Donner envie au peuple américain d'entrer en guerre", "Demander de l'or aux Français", "Annoncer la paix"], r: 0 },
+        { type: "texte", q: "Dans quel journal est publiée l'image « Sus au monstre ! » ?", ok: ["petit journal"], rep: "Le Petit Journal", c: "Le dimanche 20 septembre 1914, une dizaine de jours après la bataille de la Marne." },
+        { type: "qcm", q: "Dans « Sus au monstre ! », que représente le monstre ?", choix: ["La Russie", "L'Allemagne et l'Autriche", "La France"], r: 1, c: "Indices : le casque à pointe (Allemagne) et le casque autrichien." },
+        { type: "qcm", q: "Quel soldat représente la France dans « Sus au monstre ! » ?", choix: ["Celui au pantalon rouge, à droite", "Celui avec le casque à pointe", "Aucun"], r: 0, c: "Les autres soldats : Royaume-Uni, Russie, Serbie." },
+        { type: "qcm", q: "Quel est l'objectif de « Sus au monstre ! » ?", choix: ["Faire détester l'ennemi pour que le peuple français soutienne la guerre", "Faire rire les Allemands", "Vendre des taxis"], r: 0 },
+      ]},
+      { titre: "Niveau 6 · Les conséquences", questions: [
+        { type: "tri", q: "Après la guerre (1919), ces pays disparaissent-ils ou apparaissent-ils ?", cats: ["Disparaît", "Nouveau pays"], items: [
+          ["Monténégro", 0], ["Serbie", 0], ["Autriche-Hongrie (se divise)", 0],
+          ["Pologne", 1], ["Tchécoslovaquie", 1], ["Yougoslavie", 1], ["Finlande", 1], ["Estonie", 1], ["Lettonie", 1], ["Lituanie", 1] ] },
+        { type: "texte", q: "Quel nouveau nom prend la Russie ?", ok: ["urss", "u\\.?r\\.?s\\.?s"], rep: "L'URSS" },
+        { type: "texte", q: "Que devient l'Empire ottoman ?", ok: ["turquie"], rep: "La Turquie" },
+        { type: "tri", q: "Ces pays perdent-ils ou gagnent-ils des terres ?", cats: ["Perd des terres", "Gagne des terres"], items: [
+          ["Russie", 0], ["Allemagne", 0], ["Bulgarie", 0], ["Autriche", 0],
+          ["Roumanie", 1], ["Italie", 1], ["France", 1], ["Grèce", 1] ] },
+      ]},
+    ]};
+  </script>
+  <script src="../../../assets/quiz.js"></script>
+</body>
+</html>

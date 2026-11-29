@@ -176,3 +176,27 @@ nav.subtabs a.demande.active { color: #fff; }
   font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); width: 100%; }
 textarea.prompt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; }
 .rappel { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--soft); color: var(--text); }
+
+/* Quiz de contenu (assets/quiz.js) */
+#quiz .score { position: sticky; top: 0; z-index: 5; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+#quiz .bar { flex: 1; min-width: 120px; height: 8px; background: var(--soft); border-radius: 999px; overflow: hidden; }
+#quiz .bar > div { height: 100%; background: var(--today); width: 0; transition: width .3s; }
+#quiz .niveau { margin-top: 28px; }
+#quiz .exo { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 12px 0; background: var(--card); }
+#quiz .exo h3 { margin: 0 0 4px; font-size: .9rem; color: var(--muted); }
+#quiz .enonce { margin: 0 0 10px; font-weight: 600; }
+#quiz .choix label { display: block; padding: 7px 10px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+#quiz .choix input { margin-right: 8px; }
+#quiz input.rep { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); width: min(100%, 360px); }
+#quiz .part { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; flex-wrap: wrap; }
+#quiz .res { font-weight: 600; }
+#quiz .res.ok { color: var(--today); } #quiz .res.ko { color: #d33; }
+#quiz .ordre { padding-left: 24px; margin: 0; }
+#quiz .ordre li { padding: 6px 8px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+#quiz .ordre li > span:first-child { display: inline-block; max-width: calc(100% - 80px); vertical-align: middle; }
+#quiz .ordre .fl { float: right; display: flex; gap: 4px; }
+#quiz .ordre .fl button { padding: 2px 10px; }
+#quiz .ordre li.bien, #quiz .tri-l.bien { border-color: var(--today); background: color-mix(in srgb, var(--today) 14%, var(--bg)); }
+#quiz .ordre li.mal, #quiz .tri-l.mal { border-color: #d33; background: color-mix(in srgb, #d33 12%, var(--bg)); }
+#quiz .tri-l { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; flex-wrap: wrap; }
+#quiz .tri-l select { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
