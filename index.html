@@ -165,13 +165,26 @@
         if (!d.date && !confirm("Tu n'as pas mis la date du test. Envoyer quand même ?")) return null;
         return { sujet: `Révision Snu · ${nomMatiere("snu", d.matiere)}${d.date ? " · test le " + d.date : ""}`, corps: zone.value };
       };
-      // Gmail : ouvre la fenêtre « Nouveau message » de Gmail, déjà remplie.
+      // Gmail : ouvre un nouveau message déjà rempli.
+      //  - iPhone / iPad : l'appli Gmail (googlegmail://), sinon Gmail sur le web
+      //  - Android : mailto:, qui ouvre l'appli Gmail (appli mail par défaut)
+      //  - ordinateur : Gmail dans le navigateur
       document.getElementById("gmail").onclick = e => {
         e.preventDefault();
         const m = preparer(); if (!m) return;
-        const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(MAIL_DEMANDES) +
-          "&su=" + encodeURIComponent(m.sujet) + "&body=" + encodeURIComponent(m.corps);
-        window.open(url, "_blank", "noopener");
+        const to = encodeURIComponent(MAIL_DEMANDES), su = encodeURIComponent(m.sujet), body = encodeURIComponent(m.corps);
+        const web = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
+        const ua = navigator.userAgent;
+        const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (ios) {
+          location.href = `googlegmail:///co?to=${to}&subject=${su}&body=${body}`;
+          // Si l'appli Gmail n'est pas installée, la page reste affichée : on ouvre Gmail web.
+          setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+        } else if (/Android/.test(ua)) {
+          location.href = `mailto:${MAIL_DEMANDES}?subject=${su}&body=${body}`;
+        } else {
+          window.open(web, "_blank", "noopener");
+        }
       };
       // Autre appli mail (Mail, Outlook…) via mailto:
       document.getElementById("envoyer").onclick = e => {
