@@ -37,6 +37,10 @@ L'utilisateur fournit des fiches / PDF, une date de test et un prompt disant quo
   pour apprendre à utiliser les formules, réponses vérifiables, indice + correction
   (modèle : `revisions/raphael/2026-11-30-physique-resistance-equivalente/exercices.html`).
   Lier depuis la fiche et dans `fichiers` de l'entrée.
+  + **toujours** la fiche en **PDF téléchargeable** : `node outils/fiche-pdf.js <dossier>`
+  (crée `fiche.pdf`, corrections dépliées, sans photos ni boutons). Bouton
+  `<a class="pdf-btn" href="fiche.pdf" download>` dans la fiche + entrée « Fiche en PDF »
+  dans `fichiers`. Regénérer le PDF à chaque modification de la fiche.
 - Liste de vocabulaire (voc d'allemand, d'anglais, de japonais…) : **pas de fiche**, mais
   **toujours** une page `exercices.html` qui utilise l'entraîneur `assets/vocab.js`
   (cartes, QCM, écrire, der/die/das, phrases à trous) : il suffit de remplir `window.VOCAB`

@@ -149,3 +149,17 @@ details.archives .item { opacity: .85; }
 .liste-vocab[data-cache="de"] .c-de:not(.vu), .liste-vocab[data-cache="fr"] .c-fr:not(.vu) { color: transparent; background: var(--soft); cursor: pointer; }
 .liste-vocab[data-cache="de"] .c-de:not(.vu) *, .liste-vocab[data-cache="fr"] .c-fr:not(.vu) * { color: transparent; }
 .tablewrap { overflow-x: auto; }
+
+/* Impression / PDF des fiches */
+.pdf-btn { display: inline-block; text-decoration: none; background: var(--soft); color: var(--c); font-weight: 700; padding: 10px 16px; border-radius: 10px; margin-left: 6px; }
+@media print {
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  .back, .sommaire, .no-print, .pdf-btn { display: none !important; }
+  .fiche { border: 0; padding: 0; }
+  details { border: 1px solid #ccc; }
+  details > summary { list-style: none; }
+  h2 { break-after: avoid; }
+  .formule, .piege, details, table, tr { break-inside: avoid; }
+  #photos, .photos { display: none !important; }
+}
