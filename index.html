@@ -109,7 +109,7 @@
     function formulaireDemande() {
       const opts = CATS.snu.matieres.map(m => `<option value="${m.id}">${esc(m.nom)}</option>`).join("");
       return `<h2 class="section">✉️ Demander une révision</h2>
-        <p class="intro">Remplis le formulaire : le message est écrit tout seul. Ensuite, envoie-le par mail <b>en ajoutant tes photos ou PDF</b> 📎.</p>
+        <p class="intro">Remplis le formulaire : le message est écrit tout seul. Ensuite, envoie-le avec Gmail (ou ton appli mail) <b>en ajoutant tes photos ou PDF</b> 📎.</p>
         <form id="demande" class="demande-form">
           <label>Matière <select name="matiere">${opts}</select></label>
           <label>Date du test <input type="date" name="date" min="${aujourdhui()}" required></label>
@@ -127,7 +127,8 @@
         <h3>Ton message (tu peux le modifier)</h3>
         <textarea id="prompt" class="prompt" rows="10"></textarea>
         <div class="files">
-          <a id="envoyer" href="#">📧 Envoyer par mail</a>
+          <a id="gmail" href="#" target="_blank" rel="noopener">✉️ Envoyer avec Gmail</a>
+          <a id="envoyer" href="#">📧 Autre application mail</a>
           <a id="copier" href="#">📋 Copier le message</a>
         </div>
         <p class="intro" id="info-copie"></p>
@@ -159,12 +160,24 @@
       f.addEventListener("input", () => { modifie = false; ecrire(); });
       f.addEventListener("change", () => { modifie = false; ecrire(); });
       ecrire();
+      const preparer = () => {
+        const d = Object.fromEntries(new FormData(f));
+        if (!d.date && !confirm("Tu n'as pas mis la date du test. Envoyer quand même ?")) return null;
+        return { sujet: `Révision Snu · ${nomMatiere("snu", d.matiere)}${d.date ? " · test le " + d.date : ""}`, corps: zone.value };
+      };
+      // Gmail : ouvre la fenêtre « Nouveau message » de Gmail, déjà remplie.
+      document.getElementById("gmail").onclick = e => {
+        e.preventDefault();
+        const m = preparer(); if (!m) return;
+        const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(MAIL_DEMANDES) +
+          "&su=" + encodeURIComponent(m.sujet) + "&body=" + encodeURIComponent(m.corps);
+        window.open(url, "_blank", "noopener");
+      };
+      // Autre appli mail (Mail, Outlook…) via mailto:
       document.getElementById("envoyer").onclick = e => {
         e.preventDefault();
-        const d = Object.fromEntries(new FormData(f));
-        if (!d.date && !confirm("Tu n'as pas mis la date du test. Envoyer quand même ?")) return;
-        const sujet = `Révision Snu · ${nomMatiere("snu", d.matiere)}${d.date ? " · test le " + d.date : ""}`;
-        location.href = `mailto:${MAIL_DEMANDES}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(zone.value)}`;
+        const m = preparer(); if (!m) return;
+        location.href = `mailto:${MAIL_DEMANDES}?subject=${encodeURIComponent(m.sujet)}&body=${encodeURIComponent(m.corps)}`;
       };
       document.getElementById("copier").onclick = async e => {
         e.preventDefault();

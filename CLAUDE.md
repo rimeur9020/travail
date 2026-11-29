@@ -12,7 +12,7 @@ script de `index.html`. Le champ `matiere` d'une révision = l'`id` de la matiè
   japonais
 
 Snu a aussi un onglet **✉️ Demander une révision** (`#snu/demande`) : formulaire qui écrit
-le prompt et l'envoie par mail (mailto) à `MAIL_DEMANDES` (défini dans `index.html`) ; elle
+le prompt et l'envoie avec Gmail (lien de rédaction Gmail) ou une autre appli mail (mailto) à `MAIL_DEMANDES` (défini dans `index.html`) ; elle
 joint les fichiers elle-même dans son mail.
 
 Dans chaque matière (et dans « Toutes »), une partie **📦 Archivé** contient les anciens
