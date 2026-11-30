@@ -42,4 +42,18 @@ window.REVISIONS = [
       { nom: "Voc p. 13", chemin: "revisions/snu/2026-11-27-allemand-wir-und-die-medien/voc-p13.jpg" }
     ]
   },
+  {
+    id: "snu-2026-12-03-histoire-premiere-guerre-mondiale",
+    categorie: "snu",
+    titre: "La Première Guerre mondiale",
+    matiere: "histoire",
+    dateTest: "2026-12-03",
+    description: "Fiche organisée selon tes 5 objectifs : causes, pays belligérants, conséquences, analyser un texte et des images d'époque.",
+    page: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/index.html",
+    fichiers: [
+      { nom: "Fiche en PDF", chemin: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/fiche.pdf" },
+      { nom: "Exercices d'entraînement", chemin: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/exercices.html" },
+      { nom: "Photos du cours", chemin: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/index.html#photos" }
+    ]
+  },
 ];

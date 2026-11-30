@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Première Guerre mondiale · Révisions</title>
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <style>
+    mark { padding: 0 3px; border-radius: 3px; color: #1d2130; }
+    mark.d { background: #ffe14d; font-weight: 700; }
+    mark.p { background: #a8d8ff; }
+    mark.n { background: #ffb3d1; font-weight: 600; }
+    mark.m { background: #a9f0b5; font-weight: 600; }
+    .legende { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; font-size: .9rem; align-items: center; }
+    .objectifs { background: linear-gradient(135deg, #fff1d6, #ffe0ea); color: #1d2130; border-radius: 14px; padding: 12px 18px; margin: 12px 0 20px; border: 2px solid #f0a35e; }
+    .objectifs h2 { margin: 4px 0 8px; color: #b3541e; border: 0; }
+    .objectifs ol { margin: 0; padding-left: 22px; }
+    .objectifs li { margin: 6px 0; }
+    .objectifs a { color: inherit; }
+    .badge-obj { display: inline-block; background: var(--k); color: #fff; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-top: 12px; }
+    .chap { border-radius: 14px; padding: 4px 18px 14px; margin: 22px 0; border: 2px solid var(--k); background: color-mix(in srgb, var(--k) 7%, var(--card)); }
+    .chap > h2 { color: var(--k); border-bottom-color: var(--k); margin-top: 8px; }
+    .chap h3 { color: var(--k); }
+    .k1 { --k: #c0392b; } .k2 { --k: #8e44ad; } .k3 { --k: #2e86de; } .k4 { --k: #d35400; } .k5 { --k: #16a085; } .k6 { --k: #b7950b; }
+    .encadre { background: var(--card); border-left: 5px solid var(--k); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+    .encadre h4 { margin: 0 0 6px; }
+    .retenir { background: #fff4c2; color: #1d2130; border-radius: 10px; padding: 10px 14px; margin: 12px 0; border: 2px dashed #e0b400; }
+    .retenir b:first-child { color: #b37400; }
+    .note { border-left: 4px solid #e0a000; background: rgba(224,160,0,.12); border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: .92rem; }
+    .causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .cause { background: var(--card); border-radius: 10px; padding: 10px 12px; border-top: 5px solid var(--c2); }
+    .cause h4 { margin: 0 0 6px; color: var(--c2); font-size: 1.05rem; }
+    .cause ul { margin: 0; padding-left: 18px; }
+    .schema { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 14px 0; font-weight: 700; text-align: center; }
+    .schema .boite { padding: 8px 14px; border-radius: 10px; background: var(--card); border: 2px solid var(--k); }
+    .schema .boite.directe { background: #ffd6d6; color: #1d2130; border-color: #c0392b; }
+    .frise { list-style: none; padding: 0; margin: 10px 0; border-left: 4px solid var(--k); }
+    .frise li { position: relative; padding: 6px 0 6px 18px; }
+    .frise li::before { content: ""; position: absolute; left: -10px; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: var(--k); border: 2px solid var(--card); }
+    .camps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+    .camp { border-radius: 10px; padding: 10px 14px; color: #1d2130; }
+    .camp.e { background: #d6e9ff; } .camp.a { background: #ffe0cc; } .camp.n { background: #e9e9e9; }
+    .camp h4 { margin: 0 0 4px; }
+    .methode { counter-reset: m; list-style: none; padding: 0; }
+    .methode li { counter-increment: m; position: relative; padding: 6px 0 6px 40px; }
+    .methode li::before { content: counter(m); position: absolute; left: 0; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--k); color: #fff; font-weight: 700; display: grid; place-items: center; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .95rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: color-mix(in srgb, var(--k, #888) 18%, var(--card)); }
+    td.up { color: #1e8449; font-weight: 700; } td.down { color: #c0392b; font-weight: 700; }
+    .tablewrap { overflow-x: auto; }
+    .sommaire { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .sommaire a { text-decoration: none; font-size: .9rem; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--c); font-weight: 600; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+    .photos img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    .btns a { display: inline-block; text-decoration: none; background: var(--c); color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 10px; margin: 4px 4px 4px 0; }
+    @media print { .chap { break-inside: auto; } .cause, .camp, .encadre, .retenir, .objectifs { break-inside: avoid; } }
+  </style>
+</head>
+<body class="cat-snu">
+  <div class="wrap">
+    <a class="back" href="../../../index.html#snu/histoire">← Retour à Histoire</a>
+    <div class="fiche">
+      <h1>⚔️ La Première Guerre mondiale</h1>
+      <p class="meta">Histoire · 11VG1 · Test le jeudi 3 décembre 2026 · d'après tes fiches de cours</p>
+
+      <p class="btns no-print"><a href="exercices.html">✏️ Faire les exercices d'entraînement →</a><a class="pdf-btn" href="fiche.pdf" download>📥 Télécharger la fiche en PDF</a></p>
+
+      <div class="objectifs">
+        <h2>🎯 Tes objectifs pour le test : tu es capable de…</h2>
+        <ol>
+          <li><a href="#causes">comprendre et expliquer les <b>causes, directes et indirectes</b>, de la Première Guerre mondiale ;</a></li>
+          <li><a href="#belligerants">connaître et expliquer la <b>répartition des pays belligérants</b> (les pays qui font la guerre) entre la <b>Triple-Alliance</b> et la <b>Triple-Entente</b> ;</a></li>
+          <li><a href="#consequences">comprendre et expliquer les <b>conséquences, directes et indirectes</b>, de la Première Guerre mondiale ;</a></li>
+          <li><a href="#texte">analyser de manière pertinente un <b>texte d'époque</b> pour en retirer les informations importantes ;</a></li>
+          <li><a href="#images">analyser de manière pertinente une <b>image d'époque</b> pour en retirer les informations importantes.</a></li>
+        </ol>
+      </div>
+
+      <div class="legende"><b>Légende des surligneurs :</b> <mark class="d">dates</mark> <mark class="p">pays / lieux</mark> <mark class="n">personnes</mark> <mark class="m">mots-clés</mark></div>
+
+      <ul class="sommaire">
+        <li><a href="#causes">🎯1 Les causes</a></li>
+        <li><a href="#belligerants">🎯2 Les belligérants</a></li>
+        <li><a href="#debut">Le début de la guerre</a></li>
+        <li><a href="#consequences">🎯3 Les conséquences</a></li>
+        <li><a href="#texte">🎯4 Analyser un texte</a></li>
+        <li><a href="#images">🎯5 Analyser une image</a></li>
+        <li><a href="#dates">📅 Dates clés</a></li>
+      </ul>
+
+      <!-- OBJECTIF 1 : CAUSES -->
+      <section class="chap k1" id="causes">
+        <span class="badge-obj">🎯 Objectif 1</span>
+        <h2>Les causes de la guerre</h2>
+        <p>Ta fiche « récapitulation » montre que <b>4 grandes causes</b> mènent à l'<mark class="m">assassinat de Sarajevo</mark>, qui entraîne ensuite les <mark class="m">déclarations de guerre</mark>.</p>
+
+        <div class="schema">
+          <div class="boite">Causes indirectes (le fond) : colonialisme · nationalisme · Balkans · alliances</div>
+          <div>⬇️</div>
+          <div class="boite directe">Cause directe (l'étincelle) : l'assassinat de Sarajevo, le <mark class="d">28 juin 1914</mark></div>
+          <div>⬇️</div>
+          <div class="boite">Les déclarations de guerre</div>
+        </div>
+
+        <h3>Les 4 causes indirectes</h3>
+        <div class="causes">
+          <div class="cause" style="--c2:#c0392b"><h4>🌍 Colonialisme</h4><ul>
+            <li>Les grandes puissances veulent <b>les mêmes terres</b>.</li>
+            <li>L'<mark class="p">Allemagne</mark> et l'<mark class="p">Italie</mark> se sentent <b>lésées</b>, car elles ont moins de colonies que les autres (<mark class="p">Royaume-Uni</mark>, <mark class="p">France</mark>).</li></ul></div>
+          <div class="cause" style="--c2:#2e86de"><h4>🚩 Nationalisme</h4><ul>
+            <li>La <mark class="p">France</mark> veut récupérer l'<mark class="p">Alsace-Lorraine</mark>.</li>
+            <li>L'<mark class="p">Italie</mark> veut récupérer l'<mark class="p">Istrie</mark>.</li>
+            <li>L'<mark class="p">Allemagne</mark> veut montrer sa force.</li></ul></div>
+          <div class="cause" style="--c2:#8e44ad"><h4>💥 Les Balkans</h4><ul>
+            <li>C'est une <b>zone instable</b>.</li>
+            <li>La <mark class="p">Serbie</mark> veut des terres autrichiennes.</li>
+            <li>Elle est alliée à la <mark class="p">Russie</mark> et proche de la <mark class="p">France</mark>.</li>
+            <li>L'<mark class="p">Autriche</mark> veut entrer en guerre contre la Serbie.</li></ul></div>
+          <div class="cause" style="--c2:#16a085"><h4>🤝 Les alliances</h4><ul>
+            <li><mark class="m">Triple-Entente</mark> : France, Royaume-Uni, Serbie, Russie.</li>
+            <li><mark class="m">Triple-Alliance</mark> : Allemagne, Italie, Ottomans, Autriche-Hongrie.</li>
+            <li>La <mark class="m">course à l'armement</mark>.</li></ul></div>
+        </div>
+
+        <div class="retenir"><b>💡 À retenir (ta note de cours) :</b> la cause de la guerre, c'est que <b>tous les pays voulaient la guerre</b>, et pas seulement l'assassinat de Sarajevo.</div>
+
+        <div class="encadre">
+          <h4>🖼️ Le revanchisme français : « La tache noire »</h4>
+          <p>C'est un exemple de la cause « nationalisme » : la France veut sa revanche et récupérer l'Alsace-Lorraine. L'analyse complète du tableau est dans la partie <a href="#images">🎯 5 Analyser une image</a>.</p>
+        </div>
+      </section>
+
+      <!-- OBJECTIF 2 : BELLIGÉRANTS -->
+      <section class="chap k2" id="belligerants">
+        <span class="badge-obj">🎯 Objectif 2</span>
+        <h2>Les pays belligérants : qui fait la guerre ?</h2>
+        <p>Un pays <mark class="m">belligérant</mark>, c'est un pays <b>qui fait la guerre</b>. Ils sont répartis en <b>deux camps</b> :</p>
+        <div class="camps">
+          <div class="camp e"><h4>🔵 Triple-Entente</h4><mark class="p">France</mark>, <mark class="p">Royaume-Uni</mark>, <mark class="p">Russie</mark>, <mark class="p">Serbie</mark></div>
+          <div class="camp a"><h4>🟠 Triple-Alliance</h4><mark class="p">Allemagne</mark>, <mark class="p">Autriche-Hongrie</mark>, <mark class="p">Italie</mark>, <mark class="p">Empire ottoman</mark></div>
+        </div>
+        <ul>
+          <li>Le <mark class="p">Japon</mark> entre en guerre <b>contre la Triple-Alliance</b>.</li>
+          <li>L'<mark class="p">Italie</mark> proclame sa <b>neutralité</b> le <mark class="d">4 août 1914</mark> (sur le schéma de l'engrenage).</li>
+        </ul>
+        <div class="note">📌 Sur le schéma « L'engrenage des alliances », la <b>Serbie</b> (et la <b>Belgique</b>) sont notées comme des « pays entraînés dans la guerre du côté de la Triple-Entente ».</div>
+
+        <h3>L'engrenage des alliances à l'été 1914</h3>
+        <p>Comme les pays sont alliés entre eux, une déclaration de guerre en entraîne une autre, comme des engrenages :</p>
+        <ul class="frise">
+          <li><mark class="d">28 juin 1914</mark> : assassinat de <mark class="p">Sarajevo</mark> (Serbie).</li>
+          <li><mark class="d">28 juillet 1914</mark> : l'<mark class="p">Autriche</mark> contre la <mark class="p">Serbie</mark>.</li>
+          <li><mark class="d">30 juillet 1914</mark> : la <mark class="p">Russie</mark> → l'Autriche.</li>
+          <li><mark class="d">1<sup>er</sup> août 1914</mark> : l'<mark class="p">Allemagne</mark> contre la Russie.</li>
+          <li><mark class="d">2 août 1914</mark> : <b>mobilisation</b> de la <mark class="p">France</mark> → l'Allemagne.</li>
+          <li><mark class="d">3 août 1914</mark> : l'Allemagne contre la France et la <mark class="p">Belgique</mark>.</li>
+          <li><mark class="d">4 août 1914</mark> : la <mark class="p">Grande-Bretagne</mark> (G.-B.) contre l'Allemagne.</li>
+          <li><mark class="d">4 août 1914</mark> : l'<mark class="p">Italie</mark> proclame sa neutralité.</li>
+        </ul>
+        <p class="meta">(Sur le schéma, chaque flèche rouge = une <b>déclaration de guerre</b> ou une <b>mobilisation</b>.)</p>
+        <div class="retenir"><b>💡 Pourquoi la Grande-Bretagne entre en guerre ?</b> L'Allemagne déclare la guerre à la <mark class="p">Belgique</mark>, qui est un <mark class="m">pays neutre</mark>. La Grande-Bretagne (GB) n'est pas d'accord, donc elle fait la guerre à l'Allemagne.</div>
+      </section>
+
+      <!-- DÉBUT DE LA GUERRE -->
+      <section class="chap k6" id="debut">
+        <h2>Le début de la guerre</h2>
+        <h3>🪖 La mobilisation du <mark class="d">2 août</mark></h3>
+        <p>C'est l'<b>ordre de mobilisation générale</b> (armée de terre et armée de mer). Les <mark class="m">troupes coloniales</mark>, les « soldats étrangers », devaient également se présenter lors de la mobilisation générale.</p>
+        <h3>🗺️ Le plan Schlieffen</h3>
+        <ul>
+          <li>La <mark class="p">France</mark> et l'<mark class="p">Allemagne</mark> fortifient leurs frontières.</li>
+          <li>Alors, l'Allemagne passe par la <mark class="p">Belgique</mark> pour attaquer la France : c'est le <mark class="m">plan Schlieffen</mark>.</li>
+          <li>Mais l'Allemagne fait la guerre à la Belgique, qui est un pays neutre : c'est pour ça que les Anglais attaquent l'Allemagne.</li>
+        </ul>
+        <h3>⚔️ La première bataille de la Marne</h3>
+        <ul>
+          <li>Du <mark class="d">6 au 11 septembre 1914</mark>.</li>
+          <li>Plus de <b>60 000 morts</b>, dont 40 000 Allemands.</li>
+          <li>Des voitures sont utilisées pour la bataille : en France, ce sont les <mark class="m">taxis de la Marne</mark>.</li>
+          <li>Elle aboutit à la <mark class="m">guerre de tranchées</mark>.</li>
+        </ul>
+        <h3>🕳️ La guerre de tranchées</h3>
+        <p>Les armées se font face dans des tranchées. L'espace entre les tranchées s'appelle le <mark class="m">no man's land</mark>.</p>
+      </section>
+
+      <!-- OBJECTIF 3 : CONSÉQUENCES -->
+      <section class="chap k3" id="consequences">
+        <span class="badge-obj">🎯 Objectif 3</span>
+        <h2>Les conséquences de la guerre</h2>
+        <p>On compare la carte de l'Europe <b>avant</b> (<mark class="d">1914</mark>) et <b>après</b> la guerre (<mark class="d">1919</mark>).</p>
+        <div class="camps">
+          <div class="camp a"><h4>❌ Pays qui disparaissent</h4><mark class="p">Monténégro</mark>, <mark class="p">Serbie</mark> ; l'<mark class="p">Autriche-Hongrie</mark> se divise.</div>
+          <div class="camp e"><h4>✨ « Nouveaux » pays</h4><mark class="p">Pologne</mark>, <mark class="p">Tchécoslovaquie</mark>, <mark class="p">Yougoslavie</mark>, <mark class="p">Finlande</mark>, <mark class="p">Estonie</mark>, <mark class="p">Lettonie</mark>, <mark class="p">Lituanie</mark></div>
+        </div>
+        <ul>
+          <li>La <mark class="p">Russie</mark> change de nom et devient l'<mark class="p">URSS</mark>.</li>
+          <li>L'<mark class="p">Empire ottoman</mark> devient la <mark class="p">Turquie</mark>.</li>
+          <li>L'Autriche-Hongrie se divise en deux pays, et la <b>Tchécoslovaquie</b> naît, ainsi que la <b>Yougoslavie</b>.</li>
+        </ul>
+        <div class="camps">
+          <div class="camp a"><h4>⬇ Perdent des terres</h4><mark class="p">Russie</mark>, <mark class="p">Allemagne</mark>, <mark class="p">Bulgarie</mark>, <mark class="p">Autriche</mark></div>
+          <div class="camp e"><h4>⬆ Gagnent des terres</h4><mark class="p">Roumanie</mark>, <mark class="p">Italie</mark>, <mark class="p">France</mark>, <mark class="p">Grèce</mark></div>
+        </div>
+        <div class="encadre">
+          <h4>🏭 Pendant la guerre, en France : une « guerre totale »</h4>
+          <p>Toute la société participe à la guerre :</p>
+          <ul>
+            <li><b>Les femmes</b> remplacent les hommes partis au front : aux champs et dans les usines d'armes (voir <a href="#texte">le texte</a> et <a href="#munitionnettes">les munitionnettes</a>).</li>
+            <li><b>L'argent des Français</b> est demandé pour l'armée (voir <a href="#or">« Versez votre or »</a>).</li>
+            <li><b>Les usines</b> se transforment pour fabriquer des armes (voir <a href="#renault">les usines Renault</a>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- OBJECTIF 4 : TEXTE -->
+      <section class="chap k4" id="texte">
+        <span class="badge-obj">🎯 Objectif 4</span>
+        <h2>Analyser un texte d'époque : « Aux femmes françaises »</h2>
+        <div class="encadre">
+          <p>Affiche de la <b>République française</b>, à <mark class="p">Paris</mark>, le <mark class="d">6 août 1914</mark>.</p>
+          <h4>A) Qui produit cette demande et que représente-t-il ?</h4>
+          <p><mark class="n">René Viviani</mark>, <b>Président du Conseil des ministres</b>. Il représente le <b>gouvernement de la France</b>.</p>
+          <h4>B) Qu'est-ce qui est demandé aux femmes françaises ?</h4>
+          <p><b>Terminer les récoltes</b>, continuer à <b>travailler les champs</b> et <b>faire le travail des hommes</b> (partis à la guerre).</p>
+        </div>
+        <div class="retenir"><b>💡 Méthode pour un texte :</b> ① Qui l'a écrit, et qui représente-t-il ? (regarde la signature et la date en bas) → ② À qui s'adresse-t-il ? → ③ Qu'est-ce qui est demandé ?</div>
+      </section>
+
+      <!-- OBJECTIF 5 : IMAGES -->
+      <section class="chap k5" id="images">
+        <span class="badge-obj">🎯 Objectif 5</span>
+        <h2>Analyser une image d'époque</h2>
+        <div class="retenir"><b>💡 Méthode (les questions de tes fiches) :</b>
+          <ol class="methode">
+            <li><b>D'où vient l'image ?</b> Quel pays ? Note les <b>indices</b> (langue, mots écrits…).</li>
+            <li><b>Le contexte :</b> quand a-t-elle été publiée ? Que se passe-t-il à ce moment ?</li>
+            <li><b>L'arrière-plan :</b> que représente-t-il ?</li>
+            <li><b>Les personnages au premier plan :</b> qui représentent-ils ? Note les <b>indices</b> (casque, uniforme…).</li>
+            <li><b>L'objectif du dessinateur :</b> qu'est-ce qu'il veut faire penser ou faire faire ?</li>
+          </ol>
+        </div>
+
+        <div class="encadre">
+          <h4>🖼️ « La tache noire » : le revanchisme français</h4>
+          <p>Tableau d'<mark class="n">Albert Bettanier</mark>, <i>La tache noire</i>, <mark class="d">1887</mark>.</p>
+          <ul>
+            <li><b>Comment l'élève est-il habillé ?</b> En <b>uniforme militaire</b>.</li>
+            <li><b>Que porte l'élève en blanc sur la poitrine ?</b> Une <b>médaille militaire</b>.</li>
+            <li><b>Quel type de cours ?</b> Un <b>cours d'histoire nationaliste</b>.</li>
+            <li><b>Quelle partie de la France est coloriée en noir et pointée par l'enseignant ?</b> L'<mark class="p">Alsace-Lorraine</mark>.</li>
+          </ul>
+        </div>
+
+        <div class="encadre" id="munitionnettes">
+          <h4>📷 Les munitionnettes (photo)</h4>
+          <ul>
+            <li><b>Que font les femmes ?</b> Elles <b>transportent des obus / des munitions</b>.</li>
+            <li><b>Avec le texte « Aux femmes françaises », que remarque-t-on sur le travail des femmes ?</b> Elles doivent <b>produire les armes</b> pour la guerre, <b>cultiver la terre</b> et faire le <b>travail des hommes</b>.</li>
+          </ul>
+        </div>
+
+        <div class="encadre" id="or">
+          <h4>🪙 Emprunts de guerre : « Pour la France, versez votre or – L'or combat pour la victoire »</h4>
+          <p>Une grosse pièce d'or (avec un coq et « Liberté, Égalité, Fraternité ») écrase un soldat.</p>
+          <ul>
+            <li><b>Que représente le soldat ?</b> Un <b>soldat allemand</b> (indices : le contexte, le <mark class="m">casque à pointe</mark>), donc l'<b>armée allemande</b>.</li>
+            <li><b>Que représente la pièce ?</b> La <b>France et son économie</b>.</li>
+            <li><b>Qu'est-ce qui est demandé, et à qui ?</b> On demande au <b>peuple français</b> de faire des <b>dons</b> au pays, à l'armée.</li>
+          </ul>
+        </div>
+
+        <div class="encadre" id="renault">
+          <h4>🏭 Les usines Renault (tableau)</h4>
+          <div class="tablewrap"><table>
+            <tr><th>Production des usines Renault</th><th>1914</th><th>1918</th><th></th></tr>
+            <tr><td>Voitures</td><td>1 484</td><td>553</td><td class="down">⬇</td></tr>
+            <tr><td>Camions</td><td>174</td><td>1 793</td><td class="up">⬆</td></tr>
+            <tr><td>Chars d'assaut</td><td>0</td><td>750</td><td class="up">⬆</td></tr>
+            <tr><td>Moteurs d'avion</td><td>0</td><td>5 000</td><td class="up">⬆</td></tr>
+            <tr><td>Obus (75 et 155)</td><td>0</td><td><b>2 000 000</b></td><td class="up">⬆</td></tr>
+            <tr><td>Superficie des usines</td><td>11,5 ha</td><td>34 ha</td><td class="up">×3</td></tr>
+            <tr><td>Effectifs (travailleurs)</td><td>6 300</td><td>22 500</td><td class="up">⬆</td></tr>
+            <tr><td>dont femmes (% des effectifs)</td><td>3,8 %</td><td><b>31,6 %</b></td><td class="up">⬆</td></tr>
+            <tr><td>Bénéfices (indice)</td><td>100</td><td>366</td><td class="up">⬆</td></tr>
+            <tr><td>Chiffre d'affaires (indice)</td><td>100</td><td>170</td><td class="up">⬆</td></tr>
+          </table></div>
+          <ul>
+            <li><b>Différences de production :</b> ils <b>diminuent leur production de voitures</b> et <b>produisent des armes</b>.</li>
+            <li><b>Bilan pour Renault :</b> <b>énorme augmentation des bénéfices</b>, la superficie des usines <b>triple</b>, le nombre d'employés <b>quadruple</b> (presque).</li>
+          </ul>
+        </div>
+
+        <div class="encadre">
+          <h4>🦍 « Destroy this mad brute » (« Détruisez cette brute folle »)</h4>
+          <ul>
+            <li><b>D'où vient l'image ?</b> Des <mark class="p">USA</mark>. Indices : sous le singe, c'est écrit « America », et les textes sont en anglais et parlent des États-Unis.</li>
+            <li><b>L'arrière-plan :</b> le front de la guerre en Europe, qui serait en <b>ruines</b>.</li>
+            <li><b>Le singe</b> représente l'empereur <mark class="n">Guillaume II</mark>. Indices : il porte un <mark class="m">casque à pointe</mark>, la moustache, et le gourdin.</li>
+            <li><b>La femme</b> représente l'<b>innocence</b> et le lien avec la France (statue de la Liberté).</li>
+            <li><b>L'objectif du dessinateur :</b> c'est une affiche de <mark class="m">propagande</mark>, qui fait en sorte que les Allemands soient <b>détestés et craints</b>. L'objectif est de donner envie au <b>peuple américain d'entrer en guerre</b>.</li>
+          </ul>
+        </div>
+
+        <div class="encadre">
+          <h4>🐉 « Sus au monstre ! » (<i>Le Petit Journal</i>)</h4>
+          <p>Supplément illustré du <i>Petit Journal</i>, <mark class="d">dimanche 20 septembre 1914</mark>.</p>
+          <p><b>Le contexte de publication :</b></p>
+          <ul>
+            <li>le <b>début de la guerre</b> (qui commence début août) ;</li>
+            <li>environ une <b>dizaine de jours après la bataille de la Marne</b> (environ 60 000 morts en 5-6 jours) ;</li>
+            <li>en <mark class="p">France</mark>, qui est une <b>démocratie</b>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- DATES -->
+      <section class="chap k6" id="dates">
+        <h2>📅 Les dates clés</h2>
+        <div class="tablewrap"><table>
+          <tr><th>Date</th><th>Événement</th></tr>
+          <tr><td><mark class="d">1887</mark></td><td><i>La tache noire</i> d'Albert Bettanier (revanchisme français)</td></tr>
+          <tr><td><mark class="d">28 juin 1914</mark></td><td>Assassinat de Sarajevo : la cause directe</td></tr>
+          <tr><td><mark class="d">28 juillet 1914</mark></td><td>L'Autriche contre la Serbie</td></tr>
+          <tr><td><mark class="d">30 juillet 1914</mark></td><td>La Russie → l'Autriche</td></tr>
+          <tr><td><mark class="d">1<sup>er</sup> août 1914</mark></td><td>L'Allemagne contre la Russie</td></tr>
+          <tr><td><mark class="d">2 août 1914</mark></td><td>Mobilisation générale en France</td></tr>
+          <tr><td><mark class="d">3 août 1914</mark></td><td>L'Allemagne contre la France et la Belgique</td></tr>
+          <tr><td><mark class="d">4 août 1914</mark></td><td>La Grande-Bretagne contre l'Allemagne · l'Italie proclame sa neutralité</td></tr>
+          <tr><td><mark class="d">6 août 1914</mark></td><td>« Aux femmes françaises », René Viviani</td></tr>
+          <tr><td><mark class="d">6 – 11 sept. 1914</mark></td><td>Première bataille de la Marne → guerre de tranchées</td></tr>
+          <tr><td><mark class="d">20 sept. 1914</mark></td><td>« Sus au monstre ! » dans <i>Le Petit Journal</i></td></tr>
+          <tr><td><mark class="d">1914 → 1918</mark></td><td>Les usines Renault se transforment</td></tr>
+          <tr><td><mark class="d">1919</mark></td><td>La nouvelle carte de l'Europe</td></tr>
+        </table></div>
+      </section>
+
+      <h2 id="photos">📷 Tes fiches de cours</h2>
+      <div class="photos">
+        <a href="cours-01.jpg" target="_blank"><img src="cours-01.jpg" alt="Objectifs évalués" loading="lazy"></a>
+        <a href="cours-02.jpg" target="_blank"><img src="cours-02.jpg" alt="Diapos alliances, engrenage, mobilisation" loading="lazy"></a>
+        <a href="cours-03.jpg" target="_blank"><img src="cours-03.jpg" alt="Diapos Schlieffen, Marne, tranchées" loading="lazy"></a>
+        <a href="cours-04.jpg" target="_blank"><img src="cours-04.jpg" alt="La tache noire" loading="lazy"></a>
+        <a href="cours-05.jpg" target="_blank"><img src="cours-05.jpg" alt="Récapitulation des causes" loading="lazy"></a>
+        <a href="cours-06.jpg" target="_blank"><img src="cours-06.jpg" alt="Conséquences" loading="lazy"></a>
+        <a href="cours-07.jpg" target="_blank"><img src="cours-07.jpg" alt="Aux femmes françaises" loading="lazy"></a>
+        <a href="cours-08.jpg" target="_blank"><img src="cours-08.jpg" alt="Munitionnettes" loading="lazy"></a>
+        <a href="cours-09.jpg" target="_blank"><img src="cours-09.jpg" alt="Versez votre or" loading="lazy"></a>
+        <a href="cours-10.jpg" target="_blank"><img src="cours-10.jpg" alt="Usines Renault" loading="lazy"></a>
+        <a href="cours-11.jpg" target="_blank"><img src="cours-11.jpg" alt="Destroy this mad brute" loading="lazy"></a>
+        <a href="cours-12.jpg" target="_blank"><img src="cours-12.jpg" alt="Destroy this mad brute, questions" loading="lazy"></a>
+        <a href="cours-13.jpg" target="_blank"><img src="cours-13.jpg" alt="Sus au monstre" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercices Première Guerre mondiale · Révisions</title>
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body class="cat-snu">
+  <div class="wrap">
+    <a class="back" href="index.html">← Retour à la fiche</a>
+    <div class="fiche">
+      <h1>✏️ Exercices : la Première Guerre mondiale</h1>
+      <p class="meta">Un niveau par objectif du test. Réponds, puis clique sur <b>Vérifier</b>. Pour les réponses à écrire, les majuscules et les accents ne comptent pas.
+        Pour la chronologie, utilise ↑ ↓. Tout vient de tes fiches de cours.</p>
+      <div id="quiz"></div>
+    </div>
+  </div>
+  <script>
+    window.QUIZ = { niveaux: [
+      { titre: "🎯 Objectif 1 · Les causes", questions: [
+        { type: "tri", q: "Cause directe ou cause indirecte ?", cats: ["Cause indirecte (le fond)", "Cause directe (l'étincelle)"], items: [
+          ["Le colonialisme", 0], ["Le nationalisme", 0], ["Les Balkans", 0], ["Les alliances", 0], ["L'assassinat de Sarajevo", 1] ] },
+        { type: "tri", q: "Range chaque phrase dans la bonne cause :", cats: ["Colonialisme", "Nationalisme", "Balkans", "Alliances"], items: [
+          ["Les grandes puissances veulent les mêmes terres", 0],
+          ["L'Allemagne et l'Italie se sentent lésées : moins de colonies que le Royaume-Uni et la France", 0],
+          ["La France veut récupérer l'Alsace-Lorraine", 1],
+          ["L'Italie veut récupérer l'Istrie", 1],
+          ["L'Allemagne veut montrer sa force", 1],
+          ["Zone instable", 2],
+          ["La Serbie veut des terres autrichiennes", 2],
+          ["L'Autriche veut entrer en guerre contre la Serbie", 2],
+          ["La course à l'armement", 3] ] },
+        { type: "texte", q: "Quelle est la date de l'assassinat de Sarajevo ?", ok: ["28.*(juin|0?6).*1914"], rep: "28 juin 1914" },
+        { type: "qcm", q: "D'après ton cours, quelle est la vraie cause de la guerre ?", choix: ["Seulement l'assassinat de Sarajevo", "Tous les pays voulaient la guerre", "La bataille de la Marne"], r: 1 },
+        { type: "qcm", q: "Que se passe-t-il juste après l'assassinat de Sarajevo ?", choix: ["Les déclarations de guerre", "La paix", "La naissance de la Pologne"], r: 0 },
+        { type: "qcm", q: "À qui la Serbie est-elle alliée ?", choix: ["À l'Allemagne", "À la Russie (et elle est proche de la France)", "À l'Empire ottoman"], r: 1 },
+      ]},
+      { titre: "🎯 Objectif 2 · Les pays belligérants", questions: [
+        { type: "texte", q: "Que veut dire « pays belligérant » ?", ok: ["guerre"], rep: "Un pays qui fait la guerre" },
+        { type: "tri", q: "Range chaque pays dans son camp :", cats: ["Triple-Entente", "Triple-Alliance"], items: [
+          ["France", 0], ["Royaume-Uni", 0], ["Russie", 0], ["Serbie", 0],
+          ["Allemagne", 1], ["Autriche-Hongrie", 1], ["Italie", 1], ["Empire ottoman", 1] ] },
+        { type: "qcm", q: "Contre qui le Japon entre-t-il en guerre ?", choix: ["Contre la Triple-Entente", "Contre la Triple-Alliance", "Contre personne"], r: 1 },
+        { type: "qcm", q: "Que fait l'Italie le 4 août 1914 ?", choix: ["Elle déclare la guerre à la France", "Elle proclame sa neutralité", "Elle attaque la Belgique"], r: 1 },
+        { type: "qcm", q: "Pourquoi la Grande-Bretagne fait-elle la guerre à l'Allemagne ?", choix: ["Parce que l'Allemagne déclare la guerre à la Belgique, un pays neutre", "Parce que l'Allemagne attaque le Japon", "À cause de Renault"], r: 0 },
+        { type: "ordre", q: "Remets l'engrenage de l'été 1914 dans l'ordre :", items: [
+          "28 juin : assassinat de Sarajevo (Serbie)",
+          "28 juillet : l'Autriche contre la Serbie",
+          "30 juillet : la Russie → l'Autriche",
+          "1er août : l'Allemagne contre la Russie",
+          "2 août : mobilisation de la France",
+          "3 août : l'Allemagne contre la France et la Belgique",
+          "4 août : la Grande-Bretagne contre l'Allemagne" ], c: "À cause des alliances, chaque déclaration de guerre en entraîne une autre." },
+        { type: "texte", q: "Comment s'appelle le plan allemand qui passe par la Belgique pour attaquer la France ?", ok: ["schlief", "schlif", "chlief"], rep: "Le plan Schlieffen" },
+        { type: "qcm", q: "Quand a lieu la première bataille de la Marne ?", choix: ["Du 6 au 11 septembre 1914", "Le 28 juin 1914", "En 1919"], r: 0, c: "Plus de 60 000 morts (dont 40 000 Allemands). Elle aboutit à la guerre de tranchées." },
+        { type: "texte", q: "Comment s'appelle l'espace entre les tranchées ?", ok: ["no ?man"], rep: "Le no man's land" },
+        { type: "qcm", q: "Qui devait aussi se présenter à la mobilisation générale du 2 août ?", choix: ["Les troupes coloniales (« soldats étrangers »)", "Les Japonais", "Personne d'autre"], r: 0 },
+      ]},
+      { titre: "🎯 Objectif 3 · Les conséquences", questions: [
+        { type: "tri", q: "Après la guerre (carte de 1919) : pays qui disparaît ou « nouveau » pays ?", cats: ["Disparaît", "Nouveau pays"], items: [
+          ["Monténégro", 0], ["Serbie", 0], ["Autriche-Hongrie (se divise)", 0],
+          ["Pologne", 1], ["Tchécoslovaquie", 1], ["Yougoslavie", 1], ["Finlande", 1], ["Estonie", 1], ["Lettonie", 1], ["Lituanie", 1] ] },
+        { type: "texte", q: "Quel nouveau nom prend la Russie ?", ok: ["urss", "u ?r ?s ?s"], rep: "L'URSS" },
+        { type: "texte", q: "Que devient l'Empire ottoman ?", ok: ["turquie"], rep: "La Turquie" },
+        { type: "tri", q: "Ces pays perdent-ils ou gagnent-ils des terres ?", cats: ["Perd des terres", "Gagne des terres"], items: [
+          ["Russie", 0], ["Allemagne", 0], ["Bulgarie", 0], ["Autriche", 0],
+          ["Roumanie", 1], ["Italie", 1], ["France", 1], ["Grèce", 1] ] },
+        { type: "qcm", q: "Quels deux pays naissent de la division de l'Autriche-Hongrie, d'après ta fiche ?", choix: ["La Tchécoslovaquie et la Yougoslavie", "La Finlande et l'Estonie", "La Turquie et l'URSS"], r: 0 },
+      ]},
+      { titre: "🎯 Objectif 4 · Analyser un texte d'époque", questions: [
+        { type: "texte", q: "« Aux femmes françaises » : qui a écrit cette demande ?", ok: ["viviani"], rep: "René Viviani" },
+        { type: "qcm", q: "Que représente René Viviani ?", choix: ["Le gouvernement de la France (Président du Conseil des ministres)", "L'armée allemande", "Les usines Renault"], r: 0 },
+        { type: "qcm", q: "Quelle est la date de ce texte ?", choix: ["Le 6 août 1914, à Paris", "Le 28 juin 1914, à Sarajevo", "Le 20 septembre 1914"], r: 0 },
+        { type: "qcm", q: "Qu'est-ce qui est demandé aux femmes françaises ?", choix: ["Partir au front", "Terminer les récoltes, travailler les champs et faire le travail des hommes", "Écrire des journaux"], r: 1 },
+        { type: "qcm", q: "Pour analyser un texte, où trouve-t-on qui l'a écrit et quand ?", choix: ["Dans la signature et la date, en bas", "Dans le titre seulement", "On ne peut pas savoir"], r: 0 },
+      ]},
+      { titre: "🎯 Objectif 5 · Analyser une image d'époque", questions: [
+        { type: "ordre", q: "Remets les étapes de l'analyse d'une image dans l'ordre :", items: [
+          "D'où vient l'image (pays, indices) ?", "Le contexte", "L'arrière-plan", "Les personnages au premier plan (indices)", "L'objectif du dessinateur" ] },
+        { type: "qcm", q: "« La tache noire » (Albert Bettanier, 1887) : comment est habillé l'élève ?", choix: ["En uniforme militaire", "En ouvrier", "En costume de fête"], r: 0 },
+        { type: "texte", q: "« La tache noire » : que porte l'élève en blanc sur la poitrine ?", ok: ["medaille"], rep: "Une médaille militaire" },
+        { type: "qcm", q: "« La tache noire » : de quel type de cours s'agit-il ?", choix: ["Un cours d'histoire nationaliste", "Un cours de sport", "Un cours d'allemand"], r: 0 },
+        { type: "texte", q: "« La tache noire » : quelle partie de la France est coloriée en noir ?", ok: ["alsace"], rep: "L'Alsace-Lorraine" },
+        { type: "qcm", q: "Que font les munitionnettes sur la photo ?", choix: ["Elles transportent des obus / des munitions", "Elles soignent des blessés", "Elles conduisent des taxis"], r: 0 },
+        { type: "qcm", q: "« Versez votre or » : que représente le soldat ?", choix: ["L'armée française", "L'armée allemande (casque à pointe)", "L'armée américaine"], r: 1 },
+        { type: "qcm", q: "« Versez votre or » : que représente la pièce ?", choix: ["La France et son économie", "L'Allemagne", "Les États-Unis"], r: 0 },
+        { type: "qcm", q: "« Versez votre or » : qu'est-ce qui est demandé, et à qui ?", choix: ["Au peuple français de faire des dons au pays, à l'armée", "Aux Allemands de se rendre", "Aux femmes de partir au front"], r: 0 },
+        { type: "qcm", q: "Usines Renault : combien d'obus en 1918 ?", choix: ["0", "5 000", "2 000 000"], r: 2, c: "Aucun en 1914." },
+        { type: "qcm", q: "Usines Renault : part des femmes dans les effectifs en 1914, puis en 1918 ?", choix: ["3,8 % puis 31,6 %", "31,6 % puis 3,8 %", "50 % puis 50 %"], r: 0 },
+        { type: "qcm", q: "Usines Renault : quelle production diminue ?", choix: ["Les voitures", "Les obus", "Les chars d'assaut"], r: 0, c: "Ils diminuent les voitures et produisent des armes." },
+        { type: "qcm", q: "Bilan pour Renault ?", choix: ["Énorme hausse des bénéfices, superficie ×3, employés presque ×4", "Les bénéfices baissent", "Rien ne change"], r: 0 },
+        { type: "qcm", q: "« Destroy this mad brute » vient de quel pays ?", choix: ["France", "USA", "Allemagne"], r: 1, c: "Indices : « America » écrit sous le singe, textes en anglais qui parlent des États-Unis." },
+        { type: "texte", q: "« Destroy this mad brute » : qui représente le singe ?", ok: ["guillaume"], rep: "L'empereur Guillaume II", c: "Indices : casque à pointe, moustache, gourdin." },
+        { type: "qcm", q: "« Destroy this mad brute » : que représente la femme ?", choix: ["L'innocence et le lien avec la France (statue de la Liberté)", "L'Allemagne", "Une munitionnette"], r: 0 },
+        { type: "qcm", q: "« Destroy this mad brute » : que représente l'arrière-plan ?", choix: ["Le front de la guerre en Europe, en ruines", "Une usine Renault", "Une salle de classe"], r: 0 },
+        { type: "qcm", q: "Quel est l'objectif de « Destroy this mad brute » ?", choix: ["Faire détester et craindre les Allemands pour donner envie au peuple américain d'entrer en guerre", "Vendre des voitures", "Demander de l'or aux Français"], r: 0 },
+        { type: "tri", q: "« Sus au monstre ! » (Le Petit Journal, 20 septembre 1914) : vrai ou faux sur le contexte ?", cats: ["Vrai", "Faux"], items: [
+          ["C'est le début de la guerre", 0],
+          ["C'est une dizaine de jours après la bataille de la Marne", 0],
+          ["C'est publié en France, une démocratie", 0],
+          ["C'est publié après la fin de la guerre", 1],
+          ["C'est publié aux États-Unis", 1] ] },
+      ]},
+    ]};
+  </script>
+  <script src="../../../assets/quiz.js"></script>
+</body>
+</html>
