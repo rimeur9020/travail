@@ -42,7 +42,7 @@ L'utilisateur fournit des fiches / PDF, une date de test et un prompt disant quo
   (modèle : `revisions/raphael/2026-11-30-physique-resistance-equivalente/exercices.html`).
   Pour les matières sans calculs (histoire, géo, bio…), utiliser le quiz réutilisable
   `assets/quiz.js` (QCM, réponse écrite, chronologie à remettre dans l'ordre, tri en catégories)
-  en remplissant `window.QUIZ` (modèle : `revisions/snu/2026-12-13-histoire-premiere-guerre-mondiale/exercices.html`).
+  en remplissant `window.QUIZ` (modèle : `revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/exercices.html`).
   Si on demande de ne rien ajouter qui n'est pas sur les fiches : s'en tenir strictement au contenu fourni.
   Lier depuis la fiche et dans `fichiers` de l'entrée.
   + **toujours** la fiche en **PDF téléchargeable** : `node outils/fiche-pdf.js <dossier>`

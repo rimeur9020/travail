@@ -43,17 +43,17 @@ window.REVISIONS = [
     ]
   },
   {
-    id: "snu-2026-12-13-histoire-premiere-guerre-mondiale",
+    id: "snu-2026-12-03-histoire-premiere-guerre-mondiale",
     categorie: "snu",
     titre: "La Première Guerre mondiale",
     matiere: "histoire",
-    dateTest: "2026-12-13",
-    description: "Date provisoire. Causes, Sarajevo, alliances et engrenage, pays neutres, début de la guerre, guerre totale, propagande, conséquences.",
-    page: "revisions/snu/2026-12-13-histoire-premiere-guerre-mondiale/index.html",
+    dateTest: "2026-12-03",
+    description: "Causes, Sarajevo, alliances et engrenage, pays neutres, début de la guerre, guerre totale, propagande, conséquences.",
+    page: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/index.html",
     fichiers: [
-      { nom: "Fiche en PDF", chemin: "revisions/snu/2026-12-13-histoire-premiere-guerre-mondiale/fiche.pdf" },
-      { nom: "Exercices d'entraînement", chemin: "revisions/snu/2026-12-13-histoire-premiere-guerre-mondiale/exercices.html" },
-      { nom: "Photos du cours", chemin: "revisions/snu/2026-12-13-histoire-premiere-guerre-mondiale/index.html#photos" }
+      { nom: "Fiche en PDF", chemin: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/fiche.pdf" },
+      { nom: "Exercices d'entraînement", chemin: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/exercices.html" },
+      { nom: "Photos du cours", chemin: "revisions/snu/2026-12-03-histoire-premiere-guerre-mondiale/index.html#photos" }
     ]
   },
 ];

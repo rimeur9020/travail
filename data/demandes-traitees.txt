@@ -1,3 +1,4 @@
 # ID des mails « Révision Snu » déjà traités (un par ligne, suivi d'un commentaire).
 # La vérification horaire ignore ces messages.
 1a228e07b6e0defa  # 2026-11-29 test (allemand, « caca », photos de guitares) : ignoré, rien publié
+1a22bafc2f497880  # 2026-11-30 Snu, histoire, 1re Guerre mondiale, test le 2026-12-03 : la révision existait déjà (date provisoire 13.12), date corrigée
